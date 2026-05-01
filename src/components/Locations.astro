@@ -1,0 +1,220 @@
+---
+import type { Lang } from '../i18n/translations';
+import { t } from '../i18n/translations';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const tr = t(lang);
+
+const locations = [
+  {
+    name: 'Žuti Kutak Užice',
+    address: 'Mališe Atanackovića 7',
+    city: '31102 Užice',
+    phone: '+381 63 500 129',
+    phoneRaw: '+38163500129',
+    mapUrl: 'https://maps.app.goo.gl/1Bz4v69be3jRM3iWA',
+    image: '/images/uzice.png',
+  },
+];
+---
+
+<section class="section section-dark" id="lokacije">
+  <div class="container">
+    <div class="reveal">
+      <h2 class="section-title section-title-center">{tr.locations.title}</h2>
+      <p class="section-subtitle">{tr.locations.subtitle}</p>
+    </div>
+    <div class="cards stagger">
+      {locations.map((loc) => (
+        <article class="card tilt-card reveal-scale">
+          <div class="card-image-wrapper">
+            <img src={loc.image} alt={`Žuti Kutak ${loc.name}`} class="card-image" loading="lazy">
+            <div class="card-image-overlay"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-pin">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <h3 class="card-title">{loc.name}</h3>
+            <address class="card-address">
+              {loc.address}<br />{loc.city}
+            </address>
+            <a href={`tel:${loc.phoneRaw}`} class="card-phone">{loc.phone}</a>
+            <a href={loc.mapUrl} target="_blank" rel="noopener" class="btn btn-card">
+              {tr.locations.mapButton}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left: 8px">
+                <path d="M7 17L17 7M17 7H7M17 7v10"/>
+              </svg>
+            </a>
+          </div>
+          <div class="card-glow" aria-hidden="true"></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 32px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: var(--gray-900);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+
+  .card-glow {
+    position: absolute;
+    inset: -2px;
+    border-radius: var(--radius-lg);
+    background: conic-gradient(from 0deg, transparent, var(--yellow), transparent, transparent);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.5s ease;
+    animation: glow-rotate 4s linear infinite;
+  }
+
+  @keyframes glow-rotate {
+    from { filter: hue-rotate(0deg); }
+    to { filter: hue-rotate(360deg); }
+  }
+
+  .card:hover .card-glow { opacity: 0.4; }
+
+  .card:hover {
+    border-color: rgba(255,243,30,0.3);
+    box-shadow: 0 24px 80px rgba(0,0,0,0.4), 0 0 60px rgba(255,243,30,0.08);
+  }
+
+  .card-image-wrapper {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+  }
+
+  .card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card:hover .card-image { transform: scale(1.1); }
+
+  .card-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, var(--gray-900));
+  }
+
+  .card-body {
+    padding: 32px;
+    text-align: center;
+    position: relative;
+    margin-top: -40px;
+    z-index: 2;
+  }
+
+  .card-pin {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 4px 20px rgba(255,243,30,0.4);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .card:hover .card-pin {
+    transform: scale(1.15) rotate(-5deg);
+    box-shadow: 0 8px 30px rgba(255,243,30,0.6);
+  }
+
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .card-address {
+    color: var(--gray-400);
+    margin-bottom: 12px;
+    line-height: 1.6;
+    font-size: 0.95rem;
+  }
+
+  .card-phone {
+    display: inline-block;
+    color: var(--yellow);
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+  }
+
+  .card-phone:hover {
+    text-shadow: 0 0 20px rgba(255,243,30,0.5);
+    transform: scale(1.05);
+  }
+
+  .btn-card {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.15);
+    background: transparent;
+    transition: all 0.4s ease;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .btn-card:hover {
+    background: var(--yellow);
+    border-color: var(--yellow);
+    color: var(--black);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255,243,30,0.3);
+  }
+
+  @media (max-width: 768px) {
+    .cards {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .card-image-wrapper { height: 180px; }
+
+    .card-body { padding: 24px 20px; }
+
+    .card-pin { width: 44px; height: 44px; margin-bottom: 12px; }
+    .card-pin svg { width: 18px; height: 18px; }
+
+    .card-title { font-size: 1.3rem; }
+    .card-address { font-size: 0.85rem; margin-bottom: 8px; }
+    .card-phone { font-size: 1rem; margin-bottom: 16px; }
+
+    .btn-card { padding: 12px 20px; font-size: 0.85rem; }
+  }
+</style>

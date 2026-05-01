@@ -1,0 +1,181 @@
+---
+import type { Lang } from '../i18n/translations';
+import { t } from '../i18n/translations';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const tr = t(lang);
+const taglineLines = tr.footer.tagline.split('\n');
+---
+
+<footer class="footer">
+  <div class="container footer-content">
+    <div class="footer-brand reveal-left">
+      <div class="footer-logo">
+        <img src="/images/logo-white.png" alt="Žuti Kutak" class="footer-logo-img" width="48" height="48">
+        <span class="footer-logo-text">Žuti Kutak</span>
+      </div>
+      <p>{taglineLines[0]}<br>{taglineLines[1]}</p>
+    </div>
+    <div class="footer-links reveal" style="transition-delay: 100ms">
+      <h4>{tr.footer.navigation}</h4>
+      <ul>
+        <li><a href="#o-nama">{tr.nav.about}</a></li>
+        <li><a href="#lokacije">{tr.nav.locations}</a></li>
+        <li><a href="#dostava">{tr.nav.delivery}</a></li>
+        <li><a href="#kontakt">{tr.nav.contact}</a></li>
+      </ul>
+    </div>
+    <div class="footer-links reveal" style="transition-delay: 200ms">
+      <h4>{tr.footer.locationsLabel}</h4>
+      <ul>
+        <li>Mališe Atanackovića 7</li>
+        <li>31102 Užice</li>
+      </ul>
+    </div>
+    <div class="footer-links reveal" style="transition-delay: 300ms">
+      <h4>{tr.footer.contactLabel}</h4>
+      <ul>
+        <li><a href="tel:+38163500129">+381 63 500 129</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom container">
+    <p>&copy; 2026 {tr.footer.copyright}</p>
+    <a href="#top" class="back-to-top btn-magnetic" aria-label="Nazad na vrh">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M12 19V5M5 12l7-7 7 7"/>
+      </svg>
+    </a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--dark);
+    color: var(--gray-400);
+    padding: 80px 0 0;
+  }
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .footer-logo-img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 12px;
+  }
+
+  .footer-logo-text {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: var(--white);
+  }
+
+  .footer-brand p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .footer-links h4 {
+    color: var(--white);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 20px;
+  }
+
+  .footer-links ul { list-style: none; }
+  .footer-links li {
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+
+  .footer-links a {
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .footer-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--yellow);
+    transition: width 0.3s ease;
+  }
+
+  .footer-links a:hover { color: var(--yellow); }
+  .footer-links a:hover::after { width: 100%; }
+
+  .footer-bottom {
+    padding: 24px 0;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .back-to-top {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .back-to-top:hover {
+    background: var(--yellow);
+    color: var(--black);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(255,243,30,0.3);
+  }
+
+  @media (max-width: 768px) {
+    .footer { padding: 48px 0 0; }
+
+    .footer-content {
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .footer-brand { grid-column: 1 / -1; }
+
+    .footer-logo-text { font-size: 1.2rem; }
+    .footer-logo-img { width: 36px; height: 36px; }
+
+    .footer-brand p { font-size: 0.85rem; }
+
+    .footer-links h4 { font-size: 0.7rem; margin-bottom: 12px; }
+    .footer-links li { font-size: 0.8rem; margin-bottom: 8px; }
+
+    .footer-bottom { padding: 16px 0; font-size: 0.75rem; }
+
+    .back-to-top { width: 38px; height: 38px; }
+    .back-to-top svg { width: 16px; height: 16px; }
+  }
+
+  @media (max-width: 380px) {
+    .footer-content { grid-template-columns: 1fr; gap: 20px; }
+  }
+</style>

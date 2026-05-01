@@ -1,0 +1,483 @@
+---
+import type { Lang } from '../i18n/translations';
+import { t } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+}
+
+const { lang, title, description } = Astro.props;
+const tr = t(lang);
+const locale = lang === 'sr' ? 'sr_RS' : 'en_US';
+const canonicalUrl = lang === 'sr' ? 'https://zutikutak.rs/' : 'https://zutikutak.rs/en/';
+const cursorLabels = JSON.stringify(tr.cursor);
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta name="keywords" content={tr.meta.keywords}>
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="author" content="Žuti Kutak">
+  <meta name="theme-color" content="#fff31e">
+  <meta name="geo.region" content="RS-19">
+  <meta name="geo.placename" content="Užice">
+
+  <!-- Canonical & Hreflang -->
+  <link rel="canonical" href={canonicalUrl}>
+  <link rel="alternate" hreflang="sr" href="https://zutikutak.rs/">
+  <link rel="alternate" hreflang="en" href="https://zutikutak.rs/en/">
+  <link rel="alternate" hreflang="x-default" href="https://zutikutak.rs/">
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="Žuti Kutak">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={canonicalUrl}>
+  <meta property="og:locale" content={locale}>
+  <meta property="og:locale:alternate" content={lang === 'sr' ? 'en_US' : 'sr_RS'}>
+  <meta property="og:image" content="https://zutikutak.rs/images/hero-main.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Žuti Kutak - Palačinke i Vafli Užice">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content="https://zutikutak.rs/images/hero-main.jpg">
+  <meta name="twitter:image:alt" content="Žuti Kutak - Palačinke i Vafli Užice">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/logo.png">
+  <link rel="apple-touch-icon" href="/images/logo.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap">
+
+  <!-- Schema.org: Bakery in Užice -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Žuti Kutak",
+    "description": tr.meta.schemaDescription,
+    "url": "https://zutikutak.rs",
+    "logo": "https://zutikutak.rs/images/logo.png",
+    "image": [
+      "https://zutikutak.rs/images/hero-main.jpg",
+      "https://zutikutak.rs/images/about.jpg",
+      "https://zutikutak.rs/images/uzice.png"
+    ],
+    "telephone": "+38163500129",
+    "priceRange": "$$",
+    "servesCuisine": ["Pancakes", "Waffles", "Desserts"],
+    "hasMenu": "https://zutikutak.rs",
+    "acceptsReservations": "false",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Mališe Atanackovića 7",
+      "addressLocality": "Užice",
+      "postalCode": "31102",
+      "addressRegion": "Zlatiborski okrug",
+      "addressCountry": "RS"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "43.8556",
+      "longitude": "19.8425"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "08:00",
+        "closes": "23:00"
+      }
+    ],
+    "sameAs": []
+  })} />
+
+  <!-- Schema.org: BreadcrumbList -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Žuti Kutak",
+        "item": "https://zutikutak.rs"
+      }
+    ]
+  })} />
+
+  <script is:inline define:vars={{ cursorLabels }}>
+    window.__cursorLabels = JSON.parse(cursorLabels);
+  </script>
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-inner">
+      <!-- Animated ring behind logo -->
+      <div class="preloader-ring-wrap">
+        <svg class="preloader-ring" viewBox="0 0 200 200" width="320" height="320">
+          <circle class="ring-track" cx="100" cy="100" r="90" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2" />
+          <circle class="ring-progress" cx="100" cy="100" r="90" fill="none" stroke="url(#ring-gradient)" stroke-width="3" stroke-linecap="round"
+            stroke-dasharray="565.48" stroke-dashoffset="565.48" />
+          <defs>
+            <linearGradient id="ring-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="var(--yellow)" />
+              <stop offset="100%" stop-color="var(--yellow-dark)" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <img src="/images/logo.png" alt="Žuti Kutak" class="preloader-logo">
+      </div>
+      <!-- Dots loading indicator -->
+      <div class="preloader-dots">
+        <span></span><span></span><span></span>
+      </div>
+      <!-- Percentage counter -->
+      <div class="preloader-percent" id="preloader-percent">0%</div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-circle" id="cursor-circle">
+    <span class="cursor-label" id="cursor-label"></span>
+  </div>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <slot />
+
+  <!-- Floating Order CTA -->
+  <a href="#dostava" class="floating-cta" id="floating-cta" aria-label={tr.hero.orderDelivery}>
+    <span class="floating-cta-icon">🧇</span>
+    <span class="floating-cta-text">{tr.hero.orderDelivery}</span>
+  </a>
+
+  <script>
+    // === PRELOADER ===
+    {
+      const preloader = document.getElementById('preloader')!;
+      const percentEl = document.getElementById('preloader-percent')!;
+      const ringProgress = document.querySelector('.ring-progress') as SVGCircleElement;
+      const circumference = 2 * Math.PI * 90; // r=90
+      let progress = 0;
+      const duration = 2800; // total loading time in ms
+      const startTime = performance.now();
+
+      function easeInOutCubic(t: number): number {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function tickLoader(now: number) {
+        const elapsed = now - startTime;
+        const rawProgress = Math.min(elapsed / duration, 1);
+        progress = easeInOutCubic(rawProgress);
+        const percent = Math.floor(progress * 100);
+
+        percentEl.textContent = percent + '%';
+        ringProgress.style.strokeDashoffset = String(circumference * (1 - progress));
+
+        if (rawProgress < 1) {
+          requestAnimationFrame(tickLoader);
+        } else {
+          // Loading complete — fade out
+          setTimeout(() => {
+            preloader.classList.add('fade-out');
+          }, 300);
+          setTimeout(() => {
+            preloader.classList.add('hidden');
+          }, 1300);
+        }
+      }
+
+      requestAnimationFrame(tickLoader);
+    }
+
+    // === CUSTOM CURSOR ===
+    const cursorDot = document.getElementById('cursor-dot') as HTMLElement;
+    const cursorCircle = document.getElementById('cursor-circle') as HTMLElement;
+    const cursorLabel = document.getElementById('cursor-label') as HTMLElement;
+    let mouseX = 0, mouseY = 0;
+    let circleX = 0, circleY = 0;
+    let currentSize = 40;
+    let targetSize = 40;
+    const isMobile = window.matchMedia('(max-width: 768px)').matches || 'ontouchstart' in window;
+
+    if (!isMobile) {
+      document.body.style.cursor = 'none';
+      document.querySelectorAll('a, button, .card, .delivery-card, .tilt-card').forEach(el => {
+        (el as HTMLElement).style.cursor = 'none';
+      });
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursorDot.style.left = mouseX + 'px';
+        cursorDot.style.top = mouseY + 'px';
+      });
+
+      // Click effect
+      document.addEventListener('mousedown', () => {
+        cursorCircle.classList.add('clicking');
+        cursorDot.classList.add('clicking');
+      });
+      document.addEventListener('mouseup', () => {
+        cursorCircle.classList.remove('clicking');
+        cursorDot.classList.remove('clicking');
+      });
+
+      // Contextual hover labels (localized)
+      const cl = (window as any).__cursorLabels || { visit: 'Visit', order: 'Order', call: 'Call', map: 'Map', mmm: 'Mmm' };
+      const hoverTargets = [
+        { selector: '.hero-actions .btn', label: '' },
+        { selector: '.card', label: cl.visit },
+        { selector: '.delivery-card', label: cl.order },
+        { selector: '.media-main, .media-secondary', label: cl.mmm },
+        { selector: '.card-phone', label: cl.call },
+        { selector: '.btn-card', label: cl.map },
+        { selector: '.back-to-top', label: '↑' },
+      ];
+
+      // Generic hover for links/buttons (grow circle)
+      document.querySelectorAll('a, button').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          targetSize = 80;
+          cursorCircle.classList.add('hovering');
+        });
+        el.addEventListener('mouseleave', () => {
+          targetSize = 40;
+          cursorCircle.classList.remove('hovering');
+          cursorLabel.textContent = '';
+          cursorCircle.classList.remove('has-label');
+        });
+      });
+
+      // Specific hover labels
+      hoverTargets.forEach(({ selector, label }) => {
+        document.querySelectorAll(selector).forEach(el => {
+          el.addEventListener('mouseenter', () => {
+            if (label) {
+              cursorLabel.textContent = label;
+              cursorCircle.classList.add('has-label');
+              targetSize = 100;
+            }
+          });
+          el.addEventListener('mouseleave', () => {
+            cursorLabel.textContent = '';
+            cursorCircle.classList.remove('has-label');
+          });
+        });
+      });
+
+      // Images: cursor becomes a blend-mode spotlight
+      document.querySelectorAll('img:not(.logo-img):not(.preloader-logo):not(.footer-logo-img)').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          targetSize = 120;
+          cursorCircle.classList.add('spotlight');
+        });
+        el.addEventListener('mouseleave', () => {
+          targetSize = 40;
+          cursorCircle.classList.remove('spotlight');
+        });
+      });
+
+      function animateCursor() {
+        circleX += (mouseX - circleX) * 0.12;
+        circleY += (mouseY - circleY) * 0.12;
+        currentSize += (targetSize - currentSize) * 0.15;
+
+        cursorCircle.style.left = circleX + 'px';
+        cursorCircle.style.top = circleY + 'px';
+        cursorCircle.style.width = currentSize + 'px';
+        cursorCircle.style.height = currentSize + 'px';
+        cursorCircle.style.transform = 'translate(-50%, -50%)';
+
+        requestAnimationFrame(animateCursor);
+      }
+      animateCursor();
+    }
+
+    // === SCROLL PROGRESS BAR ===
+    const progressBar = document.getElementById('scroll-progress') as HTMLElement;
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+      progressBar.style.transform = `scaleX(${scrolled})`;
+    }, { passive: true });
+
+    // === SCROLL REVEAL ===
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            if (entry.target.classList.contains('stagger')) {
+              entry.target.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-flip').forEach(child => {
+                child.classList.add('visible');
+              });
+            }
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
+    );
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-flip, .stagger').forEach(el => {
+      observer.observe(el);
+    });
+
+    // === PARALLAX ===
+    const parallaxEls = document.querySelectorAll('[data-parallax]');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      parallaxEls.forEach(el => {
+        const speed = parseFloat((el as HTMLElement).dataset.parallax || '0.3');
+        const rect = (el as HTMLElement).getBoundingClientRect();
+        const offset = (rect.top + y - window.innerHeight / 2) * speed;
+        (el as HTMLElement).style.transform = `translateY(${offset}px)`;
+      });
+    }, { passive: true });
+
+    // === MAGNETIC BUTTONS ===
+    document.querySelectorAll('.btn-magnetic').forEach(btn => {
+      const el = btn as HTMLElement;
+      el.addEventListener('mousemove', (e: MouseEvent) => {
+        const rect = el.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        el.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px) scale(1.05)`;
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = '';
+        el.style.transition = 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
+        setTimeout(() => { el.style.transition = ''; }, 400);
+      });
+    });
+
+    // === COUNTER ANIMATION ===
+    const counters = document.querySelectorAll('[data-count]');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target as HTMLElement;
+          const target = parseInt(el.dataset.count || '0');
+          const suffix = el.dataset.suffix || '';
+          let current = 0;
+          const duration = 1500;
+          const startTime = performance.now();
+          function easeOutExpo(t: number): number {
+            return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+          }
+          function tick(now: number) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            current = Math.floor(easeOutExpo(progress) * target);
+            el.textContent = current + suffix;
+            if (progress < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => counterObserver.observe(c));
+
+    // === TEXT SPLIT ANIMATION ===
+    document.querySelectorAll('.split-text').forEach(el => {
+      const text = el.textContent || '';
+      el.innerHTML = '';
+      const __words__ = text.split(' ');
+      let __charIndex__ = 0;
+      __words__.forEach((__word__, __wIdx__) => {
+        const __wordWrap__ = document.createElement('span');
+        __wordWrap__.style.display = 'inline-block';
+        __wordWrap__.style.whiteSpace = 'nowrap';
+        __word__.split('').forEach((char, i) => {
+          const span = document.createElement('span');
+          span.textContent = char;
+          span.style.display = 'inline-block';
+          span.style.opacity = '0';
+          span.style.transform = 'translateY(40px) rotate(10deg)';
+          span.style.transition = `all 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${__charIndex__ * 30}ms`;
+          __wordWrap__.appendChild(span);
+          __charIndex__++;
+        });
+        el.appendChild(__wordWrap__);
+        if (__wIdx__ < __words__.length - 1) {
+          el.appendChild(document.createTextNode(' '));
+        }
+      });
+    });
+
+    const splitObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('span span').forEach(span => {
+            (span as HTMLElement).style.opacity = '1';
+            (span as HTMLElement).style.transform = 'translateY(0) rotate(0deg)';
+          });
+          splitObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.split-text').forEach(el => splitObserver.observe(el));
+
+    // === FLOATING CTA ===
+    const floatingCta = document.getElementById('floating-cta') as HTMLElement;
+    let ctaVisible = false;
+    window.addEventListener('scroll', () => {
+      const show = window.scrollY > 500;
+      if (show !== ctaVisible) {
+        ctaVisible = show;
+        floatingCta.classList.toggle('visible', show);
+      }
+    }, { passive: true });
+
+    // === SMOOTH SECTION TRANSITIONS (color bar on scroll) ===
+    document.querySelectorAll('.section, .marquee').forEach(section => {
+      const el = section as HTMLElement;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            el.classList.add('section-in-view');
+          }
+        });
+      }, { threshold: 0.05 });
+      obs.observe(el);
+    });
+
+    // === TILT EFFECT ON CARDS ===
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      const el = card as HTMLElement;
+      el.addEventListener('mousemove', (e: MouseEvent) => {
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        el.style.transform = `perspective(800px) rotateY(${x * 15}deg) rotateX(${-y * 15}deg) scale(1.02)`;
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = '';
+        el.style.transition = 'transform 0.5s ease';
+        setTimeout(() => { el.style.transition = ''; }, 500);
+      });
+    });
+  </script>
+</body>
+</html>

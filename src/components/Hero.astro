@@ -1,0 +1,432 @@
+---
+import type { Lang } from '../i18n/translations';
+import { t } from '../i18n/translations';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const tr = t(lang);
+---
+
+<section class="hero">
+  <div class="hero-bg">
+    <img src="/images/hero-bg.jpg" alt="" class="hero-bg-img" loading="eager">
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="container hero-content">
+    <div class="hero-badge reveal">
+      <span class="badge-dot"></span>
+      {tr.hero.badge}
+    </div>
+    <h1 class="hero-title">
+      <span class="hero-line hero-line-sm reveal" style="transition-delay: 100ms">Spread</span>
+      <span class="hero-line hero-line-lg reveal" style="transition-delay: 200ms">love</span>
+      <span class="hero-line hero-line-sm reveal" style="transition-delay: 320ms">as thick as</span>
+      <span class="hero-line hero-line-sm reveal" style="transition-delay: 440ms">you would</span>
+      <span class="hero-line hero-accent reveal" style="transition-delay: 560ms">
+        <span class="typewriter" id="typewriter"></span>
+        <span class="typewriter-cursor">|</span>
+      </span>
+    </h1>
+    <p class="hero-subtitle reveal" style="transition-delay: 700ms">
+      {tr.hero.subtitle}
+    </p>
+    <div class="hero-actions reveal" style="transition-delay: 850ms">
+      <a href="#lokacije" class="btn btn-primary btn-magnetic">
+        {tr.hero.visitUs}
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="margin-left: 8px">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </a>
+      <a href="#dostava" class="btn btn-hero-outline btn-magnetic">{tr.hero.orderDelivery}</a>
+    </div>
+
+  </div>
+
+  <!-- Animated shapes -->
+  <div class="hero-shapes" aria-hidden="true">
+    <div class="shape shape-1" data-parallax="0.15"></div>
+    <div class="shape shape-2" data-parallax="-0.1"></div>
+    <div class="shape shape-3" data-parallax="0.2"></div>
+    <div class="shape shape-ring" data-parallax="-0.15"></div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator reveal" style="transition-delay: 1200ms">
+    <div class="scroll-mouse">
+      <div class="scroll-wheel"></div>
+    </div>
+    <span>{tr.hero.scroll}</span>
+  </div>
+</section>
+
+<script>
+  const words = ['nutella.', 'chocolate.', 'love.', 'happiness.', 'honey.'];
+  const typewriterEl = document.getElementById('typewriter')!;
+  let wordIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+
+  function type() {
+    const currentWord = words[wordIndex];
+
+    if (!isDeleting) {
+      // Typing
+      typewriterEl.textContent = currentWord.slice(0, charIndex + 1);
+      charIndex++;
+
+      if (charIndex === currentWord.length) {
+        // Pause at full word, then start deleting
+        setTimeout(() => { isDeleting = true; type(); }, 2000);
+        return;
+      }
+      setTimeout(type, 80 + Math.random() * 60);
+    } else {
+      // Deleting
+      typewriterEl.textContent = currentWord.slice(0, charIndex - 1);
+      charIndex--;
+
+      if (charIndex === 0) {
+        isDeleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        setTimeout(type, 400);
+        return;
+      }
+      setTimeout(type, 40 + Math.random() * 30);
+    }
+  }
+
+  // Start after preloader finishes (~3.5s)
+  setTimeout(type, 3800);
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 0 80px;
+    overflow: hidden;
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: hero-zoom 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes hero-zoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.1); }
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(0,0,0,0.85) 0%,
+      rgba(0,0,0,0.6) 40%,
+      rgba(0,0,0,0.4) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    background: rgba(255,243,30,0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,243,30,0.2);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--yellow);
+    width: fit-content;
+  }
+
+  .badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--yellow);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255,243,30,0.5); }
+    50% { opacity: 0.5; box-shadow: 0 0 0 8px rgba(255,243,30,0); }
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    margin-top: 24px;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-line {
+    display: block;
+  }
+
+  .hero-line-sm {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    font-weight: 700;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .hero-line-lg {
+    font-size: clamp(4rem, 10vw, 8rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-shadow: 0 0 60px rgba(255,243,30,0.15);
+  }
+
+  .hero-accent {
+    color: var(--yellow);
+    position: relative;
+    display: block;
+    text-shadow: 0 0 40px rgba(255,243,30,0.3);
+    min-height: 1.2em;
+  }
+
+  .typewriter {
+    display: inline;
+    background: linear-gradient(90deg, var(--yellow), var(--yellow-light), var(--yellow));
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .typewriter-cursor {
+    display: inline-block;
+    color: var(--yellow);
+    font-weight: 300;
+    animation: blink-cursor 0.6s step-end infinite;
+    margin-left: 2px;
+  }
+
+  @keyframes blink-cursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .hero-subtitle {
+    font-size: 1.2rem;
+    margin-top: 20px;
+    color: rgba(255,255,255,0.7);
+    max-width: 420px;
+    font-style: italic;
+  }
+
+  .hero-actions {
+    display: flex;
+    margin-top: 32px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-hero-outline {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+
+  .btn-hero-outline:hover {
+    border-color: var(--white);
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-3px) scale(1.02);
+  }
+
+  /* Animated shapes */
+  .hero-shapes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .shape {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .shape-1 {
+    top: 10%;
+    right: 15%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255,243,30,0.15), transparent 70%);
+    animation: morph1 8s ease-in-out infinite;
+  }
+
+  .shape-2 {
+    bottom: 10%;
+    left: 5%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255,243,30,0.1), transparent 70%);
+    animation: morph2 10s ease-in-out infinite;
+  }
+
+  .shape-3 {
+    top: 60%;
+    right: 5%;
+    width: 150px;
+    height: 150px;
+    background: var(--yellow);
+    opacity: 0.05;
+    animation: morph3 6s ease-in-out infinite;
+  }
+
+  .shape-ring {
+    top: 20%;
+    left: 30%;
+    width: 100px;
+    height: 100px;
+    border: 2px solid rgba(255,243,30,0.1);
+    animation: spin-slow 20s linear infinite;
+  }
+
+  @keyframes morph1 {
+    0%, 100% { border-radius: 40% 60% 60% 40% / 60% 30% 70% 40%; transform: rotate(0deg); }
+    50% { border-radius: 60% 40% 30% 70% / 40% 60% 70% 30%; transform: rotate(180deg); }
+  }
+
+  @keyframes morph2 {
+    0%, 100% { border-radius: 50%; transform: scale(1); }
+    50% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; transform: scale(1.2); }
+  }
+
+  @keyframes morph3 {
+    0%, 100% { border-radius: 50%; }
+    25% { border-radius: 30% 70% 50% 50%; }
+    50% { border-radius: 70% 30% 70% 30%; }
+    75% { border-radius: 50% 50% 30% 70%; }
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Scroll indicator */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+    animation: bounce-down 2s ease-in-out infinite;
+  }
+
+  .scroll-indicator span {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .scroll-mouse {
+    width: 24px;
+    height: 38px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    padding-top: 8px;
+  }
+
+  .scroll-wheel {
+    width: 3px;
+    height: 8px;
+    background: var(--yellow);
+    border-radius: 2px;
+    animation: scroll-wheel 1.5s ease-in-out infinite;
+  }
+
+  @keyframes scroll-wheel {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(10px); }
+  }
+
+  @keyframes bounce-down {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      min-height: 100svh;
+      padding: 90px 0 40px;
+    }
+
+    .hero-badge {
+      font-size: 0.75rem;
+      padding: 6px 14px;
+      gap: 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 9vw, 3rem);
+      line-height: 1.1;
+    }
+
+    .hero-subtitle { font-size: 1rem; }
+
+    .hero-actions {
+      margin-top: 16px;
+      gap: 12px;
+    }
+
+    .hero-actions .btn {
+      padding: 14px 28px;
+      font-size: 0.9rem;
+    }
+
+    .scroll-indicator { display: none; }
+
+    .shape-1 { width: 150px; height: 150px; }
+    .shape-2 { width: 100px; height: 100px; }
+    .shape-3, .shape-ring { display: none; }
+  }
+
+  @media (max-width: 380px) {
+    .hero { padding: 80px 0 32px; }
+    .hero-title { font-size: 1.8rem; }
+  }
+</style>
